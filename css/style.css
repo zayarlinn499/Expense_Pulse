@@ -1,0 +1,217 @@
+:root {
+  --primary-color: #3b82f6;
+  --secondary-color: #64748b;
+  --dark-bg: #121212;
+  --glass-bg: rgba(30, 30, 30, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --text-gradient: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--dark-bg);
+  color: #e2e8f0;
+  font-family: var(--font-main);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  color-scheme: dark; /* Tells browser to use dark native elements */
+}
+
+.main-container {
+  position: relative;
+  z-index: 10;
+}
+
+/* Glassmorphism Effect */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Typography Enhancements */
+.text-gradient {
+  background: var(--text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient span {
+  font-weight: 300;
+  font-style: italic;
+}
+
+.fs-small {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--secondary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+/* Form Styling */
+.form-label {
+  margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Fix for dark dropdown options */
+.form-select option {
+  background-color: #121212;
+  color: #ffffff;
+  padding: 10px;
+}
+
+.form-select:focus option {
+  background-color: #121212;
+}
+
+/* Year Filter Customization */
+.year-select {
+  width: auto;
+  min-width: 100px;
+  background-color: transparent;
+  border-radius: 0.5rem;
+}
+
+/* List Item Transitions */
+.list-group-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.25rem 0.5rem;
+  color: #fff;
+  transition: background 0.2s ease;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+.list-group-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.expense-date {
+  font-size: 0.75rem;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.expense-amount {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.expense-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Background Blurs */
+.bg-blur {
+  position: fixed;
+  width: 40vw;
+  height: 40vw;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 1;
+  opacity: 0.15;
+}
+
+.blur-1 {
+  background: var(--primary-color);
+  top: -10%;
+  right: -5%;
+}
+
+.blur-2 {
+  background: #2dd4bf;
+  bottom: -10%;
+  left: -5%;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.expense-item {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--text-gradient);
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .display-4 {
+    font-size: 2.5rem;
+  }
+}
